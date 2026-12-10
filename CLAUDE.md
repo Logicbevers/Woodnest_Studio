@@ -133,7 +133,7 @@ The site is partly built in this repo. Do NOT start from scratch.
 ## Update 2026-12-11: multi-page static build
 - `site/` is the deploy-ready multi-page build (index, work/, process/, about/, contact/, 404). It replaces the hash-routed `prototype/` for production. `prototype/` stays as the design reference only.
 - Self-hosted fonts (`site/fonts`), WebP srcset images with JPEG fallback, per-page title/description/canonical/OG, LocalBusiness JSON-LD (no invented phone/address), sitemap + robots.
-- Rebuild from the prototype with `site-src/build_static.py`. Do not hand-edit generated HTML twice; change the source or the script.
+- Rebuild from the prototype with `tools/build_static.py`. Do not hand-edit generated HTML twice; change the source or the script.
 - Accessibility rule kept: tag colour #7F4420 on light, #E0A070 on dark; buttons use #8F5428 (white text passes AA).
 - Launch blockers are unchanged (see TRUST-AND-SHOOT-KIT.md and site/README-LAUNCH.md).
 
