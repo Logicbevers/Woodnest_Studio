@@ -9,7 +9,11 @@ addEventListener('scroll',updHdr,{passive:true});updHdr();
 burger.addEventListener('click',function(){var o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',String(o));});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.focus();}});
 /* hero video */
-var hv=$('#heroVideo');if(hv&&reduce){hv.removeAttribute('autoplay');hv.pause();}
+var hv=$('#heroVideo');
+/* film only on wide screens, no reduced-motion, no data-saver; phones keep the poster still */
+if(hv&&!reduce&&matchMedia('(min-width:760px)').matches&&!(navigator.connection&&navigator.connection.saveData)){
+['webm','mp4'].forEach(function(t){var s=document.createElement('source');s.src=hv.dataset[t];s.type='video/'+t;hv.appendChild(s);});
+hv.load();hv.play().catch(function(){});}
 /* to-do markers */
 var tg=$('#toggleTbc');if(tg)tg.addEventListener('click',function(){var off=document.body.classList.toggle('hide-tbc');tg.textContent='To-do markers: '+(off?'off':'on');tg.setAttribute('aria-pressed',String(!off));});
 /* services preview */
