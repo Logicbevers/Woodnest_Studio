@@ -122,6 +122,7 @@ The site is partly built in this repo. Do NOT start from scratch.
 
 ## Decisions log
 
+- 2026-12-11: Home services list: fixed preview photos never showing (CSS faded the img, script toggled the picture); added caption, mobile thumbnails; Kitchens row removed until a finished kitchen is photographed (re-add with its own photo). About: founders' portrait placeholder replaced by an on-brand line-drawing panel marked "portrait to follow" (illustration, not a photo of the founders); swap for the real portrait.
 - 2026-12-11: Enquiry form wired: `worker/index.js` (Cloudflare Worker, serves `site/` and handles POST `/api/enquiry`) sends email via Resend; honeypot field, server-side validation, nothing stored, no third-party scripts. Cloudflare Turnstile deliberately not added yet (needs a Cloudflare script on the page; ask first). Works without JS via a form post and redirect. Destination email, sender domain and API key still to be supplied.
 - 2026-12-11: Build generator retired; `site/` is edited directly. Reason: CLAUDE.md and START-HERE.md disagreed, and `npm run build` would overwrite direct edits (hero performance change, serve script). `tools/build_static.py` stays in git history.
 - 2026-12-11: Launch scope cut from nine pages to five (Home, Work, Process, About, Contact). Reason: the studio has about twelve distinct finished projects and no kitchens; thin service pages would hurt trust and search.
