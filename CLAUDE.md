@@ -133,7 +133,7 @@ The site is partly built in this repo. Do NOT start from scratch.
 ## Update 2026-12-11: multi-page static build
 - `site/` is the deploy-ready multi-page build (index, work/, process/, about/, contact/, 404). It replaces the hash-routed `prototype/` for production. `prototype/` stays as the design reference only.
 - Self-hosted fonts (`site/fonts`), WebP srcset images with JPEG fallback, per-page title/description/canonical/OG, LocalBusiness JSON-LD (no invented phone/address), sitemap + robots.
-- Rebuild from the prototype with `tools/build_static.py`. Do not hand-edit generated HTML twice; change the source or the script.
+- Rebuild from the prototype with `site-src/build_static.py`. Do not hand-edit generated HTML twice; change the source or the script.
 - Accessibility rule kept: tag colour #7F4420 on light, #E0A070 on dark; buttons use #8F5428 (white text passes AA).
 - Launch blockers are unchanged (see TRUST-AND-SHOOT-KIT.md and site/README-LAUNCH.md).
 
@@ -143,3 +143,9 @@ The site is partly built in this repo. Do NOT start from scratch.
 - Build chain: photos in `prototype/images` -> `npm run images` -> `npm run build` -> `site/`. `npm run launch-build` removes noindex.
 - Serve with `npm run serve` (port 8099). Checks: `python3 tools/check_a11y.py` and `python3 tools/check_behaviour.py` (need `pip install playwright`, Chrome at /usr/bin/google-chrome or edit the path).
 - First task for any session: read START-HERE.md.
+
+
+## Brand (added v2.1, see CHANGELOG.md)
+- Name is **Woodnest** (legal: Woodnest Studio Ltd). Logo kit in `brand/`; the site uses `site/brand/`. Regenerate with `python3 tools/make_logo.py`, then copy to `prototype/brand` and `site/brand`, then `npm run build`.
+- Header uses the no-descriptor lockup; footer uses the full lockup. Do not use the old text logo ("Wood<b>nest</b>") anywhere.
+- Source of truth for pages is still `prototype/index.html`; edit it, then run `npm run build`.
