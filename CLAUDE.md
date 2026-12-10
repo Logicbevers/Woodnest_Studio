@@ -122,6 +122,7 @@ The site is partly built in this repo. Do NOT start from scratch.
 
 ## Decisions log
 
+- 2026-12-11: Build generator retired; `site/` is edited directly. Reason: CLAUDE.md and START-HERE.md disagreed, and `npm run build` would overwrite direct edits (hero performance change, serve script). `tools/build_static.py` stays in git history.
 - 2026-12-11: Launch scope cut from nine pages to five (Home, Work, Process, About, Contact). Reason: the studio has about twelve distinct finished projects and no kitchens; thin service pages would hurt trust and search.
 - 2026-12-11: Photos straightened and colour-corrected; two TV screens blanked to a switched-off screen; hero rebuilt with a lights-on ramp. Reason: phone captures leaned and two screens showed third-party footage.
 - 2026-12-11: Atelier Light replaces Palette C (Forest & Brass), which the client rejected as not premium enough. Reason: client goals are a premium look, a memorable first impression, a site that keeps people engaged, and a 2026 feel.
@@ -133,19 +134,19 @@ The site is partly built in this repo. Do NOT start from scratch.
 ## Update 2026-12-11: multi-page static build
 - `site/` is the deploy-ready multi-page build (index, work/, process/, about/, contact/, 404). It replaces the hash-routed `prototype/` for production. `prototype/` stays as the design reference only.
 - Self-hosted fonts (`site/fonts`), WebP srcset images with JPEG fallback, per-page title/description/canonical/OG, LocalBusiness JSON-LD (no invented phone/address), sitemap + robots.
-- Rebuild from the prototype with `tools/build_static.py`. Do not hand-edit generated HTML twice; change the source or the script.
+- `site/` is edited directly (the generator `tools/build_static.py` was retired 2026-12-11, see Decisions log). `prototype/` is the design reference only and is no longer kept in step with `site/`.
 - Accessibility rule kept: tag colour #7F4420 on light, #E0A070 on dark; buttons use #8F5428 (white text passes AA).
 - Launch blockers are unchanged (see TRUST-AND-SHOOT-KIT.md and site/README-LAUNCH.md).
 
 
 ## Pack layout (starter)
 - Docs moved: `design/DESIGN-SPEC.md`, `design/TRUST-AND-SHOOT-KIT.md`, `design/IMAGE-PLACEMENT-GUIDE.md`.
-- Build chain: photos in `prototype/images` -> `npm run images` -> `npm run build` -> `site/`. `npm run launch-build` removes noindex.
+- Photos in `prototype/images` -> `npm run images` makes the WebP/JPEG sizes in `site/images`. There is no page build: edit `site/` directly. To launch, remove the `<meta name="robots" ...>` tag from every page.
 - Serve with `npm run serve` (port 8099). Checks: `python3 tools/check_a11y.py` and `python3 tools/check_behaviour.py` (need `pip install playwright`, Chrome at /usr/bin/google-chrome or edit the path).
 - First task for any session: read START-HERE.md.
 
 
 ## Brand (added v2.1, see CHANGELOG.md)
-- Name is **Woodnest** (legal: Woodnest Studio Ltd). Logo kit in `brand/`; the site uses `site/brand/`. Regenerate with `python3 tools/make_logo.py`, then copy to `prototype/brand` and `site/brand`, then `npm run build`.
+- Name is **Woodnest** (legal: Woodnest Studio Ltd). Logo kit in `brand/`; the site uses `site/brand/`. Regenerate with `python3 tools/make_logo.py`, then copy to `prototype/brand` and `site/brand`, and update the `<img>` tags in `site/` if file names change.
 - Header uses the no-descriptor lockup; footer uses the full lockup. Do not use the old text logo ("Wood<b>nest</b>") anywhere.
-- Source of truth for pages is still `prototype/index.html`; edit it, then run `npm run build`.
+- Source of truth for pages is `site/`; edit the HTML, CSS and JS there.

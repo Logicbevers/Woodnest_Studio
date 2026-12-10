@@ -1,4 +1,4 @@
-"""Make WebP responsive sets + one JPEG fallback per photo. Run before build_static.py.
+"""Make WebP responsive sets + one JPEG fallback per photo. Output goes to site/images.
 Source: prototype/images/<page>/<name>.jpg   Output: site/images/<page>-<name>-<w>.webp / .jpg
 Needs: pip install pillow"""
 import pathlib
