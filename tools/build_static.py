@@ -31,6 +31,7 @@ def picture(src,alt,w,h,sizes,lazy=True):
     n=nm(src); ws=avail(n); ss=",".join(f"/images/{n}-{x}.webp {x}w" for x in ws)
     return f'<picture><source type="image/webp" srcset="{ss}" sizes="{sizes}"><img src="{jpg(n)}" width="{w}" height="{h}" alt="{alt}"{" loading=\"lazy\" decoding=\"async\"" if lazy else ""}></picture>'
 def linkfix(html):
+    html=html.replace('src="brand/','src="/brand/')
     html=re.sub(r'href="#home"','href="/"',html); html=re.sub(r'href="#work-(\w+)"',r'href="/work/#\1"',html)
     for p in ("work","process","about","contact"): html=html.replace(f'href="#{p}"',f'href="/{p}/"')
     return html
@@ -120,7 +121,7 @@ def page(key):
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
 {'<meta name="robots" content="noindex,nofollow">' if NOINDEX else ''}
-<link rel="canonical" href="{DOMAIN}{path}"><link rel="icon" href="{fav}">
+<link rel="canonical" href="{DOMAIN}{path}"><link rel="icon" href="/brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Woodnest Studio"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{DOMAIN}{path}"><meta property="og:image" content="{DOMAIN}/images/og-1200x630.jpg"><meta property="og:locale" content="en_GB"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#EDEAE3">{pre}<link rel="stylesheet" href="/css/style.css">{ld}</head>
 <body data-page="{key}"><a class="skip" href="#main">Skip to content</a>

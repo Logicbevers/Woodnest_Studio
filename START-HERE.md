@@ -20,9 +20,14 @@ Then run `claude` in that folder. It reads `CLAUDE.md` automatically.
 | `design/IMAGE-PLACEMENT-GUIDE.md` | Which photo goes where, with focus points and alt text |
 | `prototype/` | Design source: single-page version with all copy, images and JS |
 | `site/` | Deploy-ready multi-page site (generated). Deploy this folder |
+| `brand/` | Logo kit: SVG + PNG, Instagram avatar, usage rules |
+| `CHANGELOG.md` | What changed in each version |
 | `tools/make_images.py` | Makes WebP/JPEG sizes from `prototype/images` |
 | `tools/build_static.py` | Builds `site/` pages, CSS, SEO tags, sitemap from `prototype/` |
 | `tools/check_*.py` | Accessibility and behaviour checks (need Playwright + Chrome) |
+
+## 2b. What's new
+See `CHANGELOG.md` (latest: logo and brand kit, v2.1). Tell Claude Code: *"Read CHANGELOG.md and CLAUDE.md, then confirm the logo, header and footer match the changelog."*
 
 ## 3. Prompts to paste into Claude Code, in order
 **A. Orient**

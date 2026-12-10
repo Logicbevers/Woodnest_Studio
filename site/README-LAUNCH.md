@@ -10,7 +10,7 @@ Local test: `cd site && python3 -m http.server 8099`
 
 ## Before launch (all marked with dashed copper "to-do" tags on the pages)
 1. Replace `https://www.woodnest.example` in canonical/OG/sitemap/robots/JSON-LD with the real domain (search `woodnest.example`).
-2. Pages are `noindex` right now. Rebuild with `LAUNCH=1 python3 tools/build_static.py` (or delete the robots meta tag) when the site is ready.
+2. Pages are `noindex` right now. Rebuild with `LAUNCH=1 python3 site-src/build_static.py` (or delete the robots meta tag) when the site is ready.
 3. Founders fill every `.tbc` item: project names and boroughs, quotes with written permission, founders' portrait and story, FAQ answers, company number, address, privacy policy, phone/email, where the brief form sends to.
 4. The brief form currently only builds a summary to copy. Connect it to an email or form service before launch.
 5. Add `FAQPage` JSON-LD only after the founders confirm the FAQ answers.

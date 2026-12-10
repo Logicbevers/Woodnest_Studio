@@ -66,3 +66,9 @@ Follow IMAGE-PLACEMENT-GUIDE.md for every slot, size, focus point and alt text. 
 
 - Visible focus (2px copper outline, 3px offset), real labels on every form control, `aria-pressed` on filter chips, `aria-current` on the active nav link.
 - Lighthouse performance and accessibility check at 390 and 1440 before each release.
+
+
+## Logo and header (v2.1)
+- Mark: 48-unit square niche frame (2.2 unit stroke), five slats 3.6 wide with 2.9 gaps, 4th slat copper (#A5602F on light, #D9915A on dark).
+- Wordmark: Newsreader 400, capitals, tracking .16em. Descriptor: DM Mono 500, tracking .2em, 72% opacity.
+- Sizes: header 56 px high (42 mobile), footer 64 px, favicon 32 px minimum. Header bar 88 px. Hero has a top scrim so the logo stays legible on bright photos.
