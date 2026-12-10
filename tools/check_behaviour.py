@@ -3,7 +3,7 @@ from playwright.async_api import async_playwright
 B="http://localhost:8099"
 async def main():
     async with async_playwright() as p:
-        b=await p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"])
+        b=await p.chromium.launch(executable_path=__import__("os").environ.get("CHROME","/usr/bin/google-chrome"),args=["--no-sandbox"])
         pg=await b.new_page(viewport={"width":1440,"height":900}); errs=[]
         pg.on("pageerror",lambda e:errs.append(str(e)))
         await pg.goto(B+"/work/"); await pg.wait_for_timeout(600)

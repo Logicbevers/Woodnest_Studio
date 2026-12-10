@@ -4,7 +4,7 @@ BASE="http://localhost:8099"
 AXE=open("node_modules/axe-core/axe.min.js").read()
 async def main():
     async with async_playwright() as p:
-        b=await p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox","--autoplay-policy=no-user-gesture-required"])
+        b=await p.chromium.launch(executable_path=__import__("os").environ.get("CHROME","/usr/bin/google-chrome"),args=["--no-sandbox","--autoplay-policy=no-user-gesture-required"])
         out={}
         for path in ["/","/work/","/process/","/about/","/contact/"]:
             pg=await b.new_page(viewport={"width":1440,"height":900}); bad=[]; errs=[]
