@@ -112,6 +112,8 @@ def fixa11y(html):
     return str(sp)
 def page(key):
     path,title,desc,fn=PAGES[key]; body=fixa11y(fn())
+    intro_boot=str(soup.select_one("script#wn-intro-boot")) if key=="home" else ""
+    intro_el=str(soup.select_one("#wn-intro")) if key=="home" else ""
     fp=["/fonts/newsreader-latin-300-normal.woff2","/fonts/hanken-grotesk-latin-400-normal.woff2"]
     pre="".join(f'<link rel="preload" href="{f}" as="font" type="font/woff2" crossorigin>' for f in fp)
     if key=="home": pre+='<link rel="preload" as="image" href="/media/hero-poster.jpg" fetchpriority="high">'
@@ -123,15 +125,15 @@ def page(key):
 {'<meta name="robots" content="noindex,nofollow">' if NOINDEX else ''}
 <link rel="canonical" href="{DOMAIN}{path}"><link rel="icon" href="/brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Woodnest Studio"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{DOMAIN}{path}"><meta property="og:image" content="{DOMAIN}/images/og-1200x630.jpg"><meta property="og:locale" content="en_GB"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#EDEAE3">{pre}<link rel="stylesheet" href="/css/style.css">{ld}</head>
-<body data-page="{key}"><a class="skip" href="#main">Skip to content</a>
+<meta name="theme-color" content="#EDEAE3">{pre}<link rel="stylesheet" href="/css/style.css">{ld}{intro_boot}</head>
+<body data-page="{key}">{intro_el}<a class="skip" href="#main">Skip to content</a>
 {nav_for(key)}
 <main id="main">{body}</main>
 {linkfix(footer).replace('<h4>','<p class="fh">').replace('</h4>','</p>')}{linkfix(sticky)}{tgl}{cursor.replace('class="cursor-label"','class="cursor-label" aria-hidden="true"')}{lbx}
 <script src="/js/site.js" defer></script></body></html>'''
 os.makedirs(OUT+"work",exist_ok=True)
 for k,(path,*_ ) in PAGES.items():
-    d=OUT+path.strip("/"); os.makedirs(d,exist_ok=True); open(d+"/index.html","w").write(page(k))
+    d=OUT+path.strip("/"); os.makedirs(d,exist_ok=True); open(d+"/index.html","w").write(page(k).replace('viewbox=','viewBox='))
 open(OUT+"404.html","w").write(page("home").replace('<title>','<title>Page not found | ').replace('<main id="main">','<main id="main"><div class="wrap pagehead"><h1>Page not found.</h1><p><a href="/">Back to the home page</a></p></div><div hidden>',1).replace('</main>','</div></main>',1))
 open(OUT+"sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{DOMAIN}{p[0]}</loc></url>" for p in PAGES.values())+"</urlset>")
 open(OUT+"robots.txt","w").write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
