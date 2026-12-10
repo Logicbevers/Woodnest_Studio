@@ -3,6 +3,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import worker from '../worker/index.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'site');
 const port = Number(process.argv[2]) || 8099;
@@ -10,7 +11,12 @@ const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 
   '.xml': 'application/xml', '.txt': 'text/plain', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png',
   '.webp': 'image/webp', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.webm': 'video/webm' };
 
-http.createServer((req, res) => {
+http.createServer(async (req, res) => {
+  if (req.url.startsWith('/api/')) { // local stand-in for the Worker: same code, dry run (logs, sends nothing)
+    const body = ['GET', 'HEAD'].includes(req.method) ? undefined : Buffer.concat(await req.toArray());
+    const r = await worker.fetch(new Request('http://localhost:' + port + req.url, { method: req.method, headers: req.headers, body }), { EMAIL_DRY_RUN: '1' });
+    res.writeHead(r.status, Object.fromEntries(r.headers)); res.end(Buffer.from(await r.arrayBuffer())); return;
+  }
   let p = path.join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname));
   if (!p.startsWith(root)) { res.writeHead(403).end(); return; }
   if (fs.existsSync(p) && fs.statSync(p).isDirectory()) p = path.join(p, 'index.html');

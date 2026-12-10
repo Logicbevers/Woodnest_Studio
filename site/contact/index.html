@@ -34,10 +34,10 @@
 <div class="wrap pagehead">
 <div class="sheet"><span class="mono">Contact</span><span class="mono">Sheet 07</span></div>
 <h1>Start a <em>brief.</em></h1>
-<p style="margin-top:1.2rem;color:var(--ink2)">Four quick choices, then your details. It builds a summary the founders can read in a minute.</p>
+<p style="margin-top:1.2rem;color:var(--ink2)">Four quick choices, then your details. The founders receive a short summary they can read in a minute.</p>
 </div>
 <section style="padding-top:0"><div class="wrap brief">
-<form id="briefForm" novalidate="">
+<form action="/api/enquiry" id="briefForm" method="post" novalidate="">
 <fieldset><legend>1 · What do you need?</legend><div class="opts" data-key="type">
 <label class="opt"><input name="type" type="radio" value="Wardrobes"/><span>Wardrobes</span></label>
 <label class="opt"><input name="type" type="radio" value="Media wall"/><span>Media wall</span></label>
@@ -64,12 +64,16 @@
 <label class="opt"><input name="budget" type="radio" value="£20k+"/><span>£20k+</span></label>
 <label class="opt"><input name="budget" type="radio" value="Not sure yet"/><span>Not sure yet</span></label></div>
 <p class="tbc" style="margin-top:12px;font-size:.9rem">Budget bands are placeholders <span class="tbc-note">founders set the real ones</span></p></fieldset>
-<div class="fld"><label for="f-name">Your name</label><input autocomplete="name" id="f-name" name="name"/></div>
-<div class="fld"><label for="f-contact">Phone or email</label><input autocomplete="email" id="f-contact" name="contact"/></div>
+<div class="fld"><label for="f-name">Your name</label><input autocomplete="name" id="f-name" name="name" required=""/></div>
+<div class="fld"><label for="f-contact">Phone or email</label><input autocomplete="email" id="f-contact" name="contact" required=""/></div>
 <div class="fld"><label for="f-area">Postcode or area</label><input autocomplete="postal-code" id="f-area" name="area"/></div>
 <div class="fld"><label for="f-note">Anything we should know?</label><textarea id="f-note" name="note" rows="4"></textarea></div>
-<button class="btn" type="submit">Build my brief</button>
-<div class="done" id="done" role="status" tabindex="-1"><p style="margin:0 0 10px"><b>Your brief is ready.</b> This prototype does not send it yet. In the live site this button sends it to the founders. For now, copy it below.</p><pre id="briefText" style="white-space:pre-wrap;font:inherit;margin:0 0 14px"></pre><button class="btn line" id="copyBrief" type="button">Copy brief</button> <span class="mono" id="copied" style="margin-left:10px"></span><p class="tbc" style="margin-top:14px">Destination: email, WhatsApp or CRM <span class="tbc-note">decide</span></p></div>
+<div aria-hidden="true" class="hp"><label>Leave this empty<input autocomplete="off" name="website" tabindex="-1"/></label></div>
+<p class="note-small">We use these details only to reply to your enquiry. <span class="tbc">Privacy policy link <span class="tbc-note">add</span></span></p>
+<button class="btn" id="sendBtn" type="submit">Send my brief</button>
+<p class="err" id="formErr" role="alert" tabindex="-1"></p>
+<div class="done" id="done" role="status" tabindex="-1"><p style="margin:0"><b>Thank you, your brief has been sent.</b> The founders will read it and reply using the contact details you gave.</p></div>
+<div class="done fail" id="fail" tabindex="-1"><p style="margin:0 0 10px"><b>We could not send your brief.</b> Please try again, or copy it below and send it to the founders directly.</p><pre id="briefText" style="white-space:pre-wrap;font:inherit;margin:0 0 14px"></pre><button class="btn line" id="copyBrief" type="button">Copy brief</button> <span class="mono" id="copied" style="margin-left:10px"></span></div></div>
 </form>
 <aside aria-live="polite" class="summary"><p class="mono" style="margin-bottom:14px">Your brief so far</p><dl id="sum"></dl>
 <hr class="rule" style="margin:22px 0"/><p class="mono" style="margin-bottom:10px">Direct</p>

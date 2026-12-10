@@ -195,3 +195,8 @@ footer .tbc-note,.night .tbc-note{color:#E0A070}
 .pstep h2{font-size:clamp(1.4rem,2.2vw,1.9rem);line-height:1.15}
 .sticky-cta .btn{background:#8F5428;border-color:#8F5428;color:#fff}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.note-small{font-size:.9rem;color:var(--ink2);margin:0 0 16px}
+.err{display:none;color:#8A2D1B;margin:12px 0 0;font-weight:500}
+.done.fail{border-color:#8A2D1B}
+#sendBtn[disabled]{opacity:.6;cursor:wait}

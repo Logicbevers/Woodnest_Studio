@@ -53,8 +53,16 @@ if(form){var sum=$('#sum'),LBL={type:'Need',room:'Room',when:'Timing',budget:'Bu
  var esc=function(s){return s.replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c];});};
  var render=function(){var d=data();sum.innerHTML=Object.keys(LBL).map(function(k){return '<div><dt>'+LBL[k]+'</dt><dd>'+(d[k]?esc(d[k]):'<span style="color:var(--ink2)">Not chosen yet</span>')+'</dd></div>';}).join('');};
  form.addEventListener('input',render);form.addEventListener('change',render);render();
- form.addEventListener('submit',function(e){e.preventDefault();var d=data();var t=Object.keys(LBL).filter(function(k){return d[k];}).map(function(k){return LBL[k]+': '+d[k];}).join('\n')||'No details entered yet.';
-  $('#briefText').textContent=t;var done=$('#done');done.style.display='block';done.focus();});
+ form.addEventListener('submit',function(e){e.preventDefault();var d=data(),err=$('#formErr'),btn=$('#sendBtn'),fail=$('#fail'),ok=$('#done');
+  err.style.display='none';fail.style.display='none';
+  if(!d.name||!d.contact){err.textContent='Please add your name and a phone number or email so we can reply.';err.style.display='block';(d.name?$('#f-contact'):$('#f-name')).focus();return;}
+  var t=Object.keys(LBL).filter(function(k){return d[k];}).map(function(k){return LBL[k]+': '+d[k];}).join('\n');
+  btn.disabled=true;btn.textContent='Sending...';
+  fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.assign({website:form.elements.website.value},d))})
+   .then(function(r){if(!r.ok)throw new Error(r.status);form.reset();render();ok.style.display='block';ok.focus();btn.style.display='none';})
+   .catch(function(){$('#briefText').textContent=t;fail.style.display='block';fail.focus();btn.disabled=false;btn.textContent='Send my brief';});});
+ if(/[?&]sent=1/.test(location.search)){$('#done').style.display='block';$('#sendBtn').style.display='none';}
+ if(/[?&]error=1/.test(location.search)){$('#formErr').textContent='Your brief could not be sent. Please try again.';$('#formErr').style.display='block';}
  $('#copyBrief').addEventListener('click',function(){var t=$('#briefText').textContent,out=$('#copied');
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){out.textContent='Copied';},function(){out.textContent='Select the text and copy it';});}else{out.textContent='Select the text and copy it';}});}
 })();
