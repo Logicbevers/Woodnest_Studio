@@ -150,3 +150,7 @@ The site is partly built in this repo. Do NOT start from scratch.
 - Name is **Woodnest** (legal: Woodnest Studio Ltd). Logo kit in `brand/`; the site uses `site/brand/`. Regenerate with `python3 tools/make_logo.py`, then copy to `prototype/brand` and `site/brand`, and update the `<img>` tags in `site/` if file names change.
 - Header uses the no-descriptor lockup; footer uses the full lockup. Do not use the old text logo ("Wood<b>nest</b>") anywhere.
 - Source of truth for pages is `site/`; edit the HTML, CSS and JS there.
+
+
+## Intro reveal (added v2.2, see CHANGELOG.md)
+- First visit per session, Home only, about 1.15 s, never blocks input. Skipped for search-engine referrals, reduced motion, no-JS and repeat views. Do not make it longer than 1.5 s, add a progress bar, or show it on other pages. Use `wn-*` class names (the `.intro` class belongs to the Home facts section).

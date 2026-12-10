@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-11 (v2.2): intro reveal
+Short brand reveal on first visit. It is part of the page, not a loader that waits for anything.
+
+**What it does:** a plaster-white cover shows the logo mark; five slats rise, the copper one lights, WOODNEST fades in, then the cover slides up to reveal the hero. About 1.15 s in total. Pure CSS animation, so it ends by itself.
+
+**When it plays:** Home page only, first visit per browser session (sessionStorage key `wn-intro`).
+**When it is skipped:** returning pages in the same session; visitors arriving from Google, Bing, DuckDuckGo, Yahoo, Ecosia, Baidu or Yandex (avoids Google's intrusive-interstitial rule); users with `prefers-reduced-motion`; no-JavaScript visitors (the overlay is hidden by default). Any click, key press, wheel or touch ends it at once. The overlay never blocks input (`pointer-events:none`) and is `aria-hidden`.
+
+**Where (for review):**
+- `prototype/index.html`: (1) `<script id="wn-intro-boot">` at the end of `<head>` decides whether to play and adds `wn-on` / `wn-skip` classes on `<html>`; (2) CSS block "intro reveal (v2.2)" in the first `<style>` after `<body>` (classes `.wn-intro`, `.sl`, `.lit`, `.word`; keyframes `wnSlat`, `wnLit`, `wnFade`, `wnOut`); (3) overlay markup `<div class="wn-intro" id="wn-intro">` as the first child of `<body>`.
+- `tools/build_static.py`: for the Home page only, copies the boot script into `<head>` and the overlay into the start of `<body>`; also restores `viewBox` case on inline SVGs (HTML parser lowercases it).
+- `site/index.html` (generated): contains the boot script and overlay. Other pages do not.
+- `site/css/style.css` (generated): contains the `.wn-intro` rules.
+- Class names are `wn-*` on purpose: the Home page already has a `.intro` section (facts + paragraph), and an earlier attempt that reused `.intro` broke the layout.
+
+**Checks after the change:** axe-core 0 violations on all 5 pages; no console errors; scenarios verified (plays on first visit, not on second Home view, not on /work/, skipped with Google referrer and reduced motion, ends on key press, hidden without JavaScript). Lighthouse on Home with the intro active: performance 96, accessibility 100, best practices 100; LCP 2.8 s; SEO 69 only because pages are still `noindex` (100 with `npm run launch-build`).
+
+**Tuning:** length is the 1.15s in `.wn-on .wn-intro` and the 1500 ms safety timeout in the boot script. To turn it off entirely, delete the `wn-intro-boot` script (the overlay then never shows).
+
 ## 2026-12-11 (v2.1): logo and brand
 **New**
 - `brand/`: full brand kit (SVG + PNG): horizontal, header, stacked, mark, favicon, Instagram avatar, README with usage rules.
