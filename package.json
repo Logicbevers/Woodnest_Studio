@@ -1,0 +1,1 @@
+{"name":"woodnest-site","private":true,"scripts":{"images":"python3 tools/make_images.py","build":"python3 tools/build_static.py","launch-build":"LAUNCH=1 python3 tools/build_static.py","serve":"python3 -m http.server 8099 --directory site","lighthouse":"npx lighthouse http://localhost:8099/ --view"},"devDependencies":{"axe-core":"^4","lighthouse":"^12"}}
