@@ -122,6 +122,7 @@ The site is partly built in this repo. Do NOT start from scratch.
 
 ## Decisions log
 
+- 2026-12-11: Enquiry form wired: `worker/index.js` (Cloudflare Worker, serves `site/` and handles POST `/api/enquiry`) sends email via Resend; honeypot field, server-side validation, nothing stored, no third-party scripts. Cloudflare Turnstile deliberately not added yet (needs a Cloudflare script on the page; ask first). Works without JS via a form post and redirect. Destination email, sender domain and API key still to be supplied.
 - 2026-12-11: Build generator retired; `site/` is edited directly. Reason: CLAUDE.md and START-HERE.md disagreed, and `npm run build` would overwrite direct edits (hero performance change, serve script). `tools/build_static.py` stays in git history.
 - 2026-12-11: Launch scope cut from nine pages to five (Home, Work, Process, About, Contact). Reason: the studio has about twelve distinct finished projects and no kitchens; thin service pages would hurt trust and search.
 - 2026-12-11: Photos straightened and colour-corrected; two TV screens blanked to a switched-off screen; hero rebuilt with a lights-on ramp. Reason: phone captures leaned and two screens showed third-party footage.
