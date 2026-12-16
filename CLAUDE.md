@@ -116,12 +116,14 @@ The site is partly built in this repo. Do NOT start from scratch.
 - [ ] Founders' portrait and "What to expect" statements; project names and boroughs with permission
 - [ ] Real filmed hero loop; finished kitchen photographs; day and night pair of one wall; original photo files for the best twelve
 - [ ] Process wording, FAQ answers, budget bands and areas list confirmed by founders
-- [ ] Resend account, verified woodnest.com domain, `RESEND_API_KEY`, `ENQUIRY_FROM`, live test (`ENQUIRY_TO` is set to contact@woodnest.com); Turnstile only with approval
+- [ ] Resend account, verified woodneststudio.com domain (verified 2026-12-16), `RESEND_API_KEY`, `ENQUIRY_FROM`, live test (`ENQUIRY_TO` is set to contact@woodneststudio.com; sender `enquiries@woodneststudio.com`); Turnstile only with approval
 - [ ] Domain and hosting: replace `woodnest.example`, remove `noindex`, hide the to-do markers button, deploy and re-test on the live Worker
 - [ ] Solicitor check of Privacy, Cookies and Terms; Google Business Profile; written permission for the puja unit photos
 - [ ] Real-device checks (phone, Safari, slow network, screen reader)
 
 ## Decisions log
+
+- 2026-12-16: The real domain is woodneststudio.com (verified in Resend). The public and enquiry address changes from contact@woodnest.com to contact@woodneststudio.com on Contact, Privacy, Cookies, Terms and `ENQUIRY_TO` in `wrangler.jsonc`; sender will be `Woodnest Studio <enquiries@woodneststudio.com>` (secret `ENQUIRY_FROM`). Earlier entries below that mention woodnest.com are history. `woodnest.example` placeholders still to be replaced at launch.
 
 - 2026-12-16: Code review and fixes. (1) Contact: the drawing's title block still showed "Not chosen yet" twice (`brief.js` and the page); now a dash. (2) `site.js`: a malformed `?cfg=` or `?room=` address (for example `%E0%A4%A`) threw and stopped the rest of the brief form's script; decoding is now guarded. (3) Worker: refuses cross-site posts (Origin mismatch, 403) and bodies over 20 KB (413), and a network failure reaching Resend now returns a clean 502 instead of an unhandled error; all three are in `tools/test_enquiry.mjs`. (4) Removed `site/js/teaser.js`, which no page loads. (5) README-LAUNCH test results and this Open items list refreshed. Not changed: no rate limiting on the enquiry endpoint (add Cloudflare rate limiting or Turnstile at deploy), CSP still allows inline script and style.
 

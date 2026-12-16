@@ -2,6 +2,6 @@
   "name": "woodnest-site",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
-  "vars": { "ENQUIRY_TO": "contact@woodnest.com" },
+  "vars": { "ENQUIRY_TO": "contact@woodneststudio.com" },
   "assets": { "directory": "./site", "binding": "ASSETS", "run_worker_first": ["/api/*"], "not_found_handling": "404-page" }
 }
