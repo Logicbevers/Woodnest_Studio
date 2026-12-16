@@ -32,4 +32,7 @@ r = await post({ name: 'A', contact: '07000' }, { 'content-type': 'application/j
 globalThis.fetch = async () => new Response('{}');
 r = await worker.fetch(new Request('http://x/api/enquiry', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ name: 'A', contact: '07000' }) }), { ASSETS: env.ASSETS });
 assert.equal(r.status, 503, 'unconfigured env fails loudly');
+r = await worker.fetch(new Request('http://x/'), env);
+assert.equal(r.headers.get('x-content-type-options'), 'nosniff'); assert.match(r.headers.get('content-security-policy'), /frame-ancestors 'none'/);
+r = await post({ name: 'A', contact: 'a@b.co' }); assert.equal(r.headers.get('x-frame-options'), 'DENY');
 console.log('enquiry worker: all checks passed');

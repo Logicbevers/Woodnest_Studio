@@ -11,7 +11,7 @@ Prices and free-tier limits below came from third-party blog research in Dec 202
 | 2 | GitHub repository | Build | Private repo for this folder; client added as owner. | todo |
 | 3 | Cloudflare account | Client | Free plan is enough. Hosts `site/` and the enquiry Worker (`wrangler.jsonc`, `worker/index.js`). Commercial use is allowed on the free plan. Add the domain and point DNS to it. | todo |
 | 4 | Resend (enquiry email) | Client | Create account, verify the sending domain (SPF, DKIM records in DNS), create an API key. | todo |
-| 5 | Worker settings | Build | `RESEND_API_KEY` (secret), `ENQUIRY_TO` (founders' inbox), `ENQUIRY_FROM` (e.g. `Woodnest <enquiries@domain>`). Then send a live test enquiry. | todo |
+| 5 | Worker settings | Build | `RESEND_API_KEY` (secret), `ENQUIRY_TO` (set to contact@woodnest.com in wrangler.jsonc), `ENQUIRY_FROM` (e.g. `Woodnest <enquiries@domain>`). Then send a live test enquiry. | todo |
 | 6 | Real contact details | Client | Phone or WhatsApp number, email, areas covered. Replaces the `.tbc` lines and the LocalBusiness JSON-LD. | todo |
 | 7 | Company details | Client | Company number, registered address (UK law: must be on the website). | todo |
 | 8 | Privacy policy and cookie notice | Client + Build | Written for the real set-up (Resend processes enquiry emails; hosting logs). Link it from the form note and footer. | todo |

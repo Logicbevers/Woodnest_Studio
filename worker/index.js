@@ -36,8 +36,28 @@ export async function handleEnquiry(request, env) {
   return res.ok ? json({ ok: true }) : json({ ok: false, error: 'send_failed' }, 502);
 }
 
+// Security headers on every response. CSP allows inline script/style because the pages use a few inline blocks;
+// tighten with hashes later if those are moved out.
+const SECURITY = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
+  'Strict-Transport-Security': 'max-age=15552000',
+  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+};
+const secure = (res) => {
+  if (res.status >= 300 && res.status < 400) return res; // redirects: leave as is (immutable headers)
+  const out = new Response(res.body, res);
+  for (const [k, v] of Object.entries(SECURITY)) out.headers.set(k, v);
+  return out;
+};
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env) { return secure(await route(request, env)); },
+};
+
+async function route(request, env) {
     const { pathname } = new URL(request.url);
     if (pathname === '/api/enquiry') {
       if (request.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: { Allow: 'POST' } });
@@ -49,5 +69,4 @@ export default {
       return res;
     }
     return env.ASSETS.fetch(request);
-  },
-};
+}
