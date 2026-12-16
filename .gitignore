@@ -7,3 +7,8 @@ design/images-before-sharpen/
 design/palette-before*/
 design/pre-*/
 design/_compare_crop.jpg
+
+# secrets (never commit)
+.dev.vars
+.env
+.env.*
