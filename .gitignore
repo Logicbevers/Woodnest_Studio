@@ -13,3 +13,8 @@ design/_compare_crop.jpg
 .env
 .env.*
 .wrangler/
+
+# local-only design skills
+.claude/skills/
+.agents/
+skills-lock.json
