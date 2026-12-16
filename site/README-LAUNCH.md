@@ -9,7 +9,7 @@ Local test: `cd site && python3 -m http.server 8099`
 - No horizontal scroll at 390 px; filter, deep-link (#studies), lightbox, keyboard and brief form tested; gallery works with JavaScript off
 
 ## Before launch (all marked with dashed copper "to-do" tags on the pages)
-1. Replace `https://www.woodnest.example` in canonical/OG/sitemap/robots/JSON-LD with the real domain (search `woodnest.example`).
+1. Done 2026-12-17: canonical/OG/sitemap/robots/JSON-LD use `https://www.woodneststudio.com`. Hosted on Vercel.
 2. Pages are `noindex` right now. Delete the `<meta name="robots" ...>` tag from every page when the site is ready (there is no build step any more).
 3. Founders fill every `.tbc` item: project names and boroughs, quotes with written permission, founders' portrait and story, FAQ answers, company number, address, privacy policy, phone/email, where the brief form sends to.
 4. The brief form posts to `/api/enquiry` (see `worker/index.js`) and emails the founders through Resend. Before launch: create a Resend account and verify the sending domain, then set `RESEND_API_KEY` (secret), `ENQUIRY_TO` and `ENQUIRY_FROM` on the Cloudflare Worker (`npx wrangler secret put RESEND_API_KEY`; the other two in the dashboard). Send a test enquiry on the live URL. Until these are set the form shows its fallback message (copy the brief). Run `npm run test:enquiry` after any change to the Worker.

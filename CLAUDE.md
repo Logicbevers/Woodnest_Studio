@@ -123,6 +123,8 @@ The site is partly built in this repo. Do NOT start from scratch.
 
 ## Decisions log
 
+- 2026-12-17: Site deployed on Vercel at www.woodneststudio.com. Checked live: pages 200, unknown page 404, `.dev.vars` and `CLAUDE.md` not served, security headers present, empty enquiry 422, cross-site 403. No email sent from the live site yet. The `woodnest.example` placeholder is replaced by `https://www.woodneststudio.com`. `noindex` and the to-do markers stay until the client says to open the site to search.
+
 - 2026-12-17: Client asked for non-price wording instead of the placeholder budget bands. The brief now asks "Budget approach": Keep it simple, Balance cost and finish, Finish comes first, Not sure yet. The "placeholders" note was removed (it existed under the bands; the deep test review wrongly said there was no marker), and the "budget range/band" wording on Home, 404 and Process was reworded. Founders may want to change the option wording.
 
 - 2026-12-17: Deep test pass, then three fixes: (1) `.vercelignore` added so a direct Vercel CLI upload cannot include `.dev.vars`, `design/` or `prototype/`; (2) the hero film now has a Pause/Play button, top right, shown only when the film loads (WCAG 2.2.2; Home and 404); (3) while the phone menu is open the rest of the page is `inert`, so keyboard focus stays in the header. Still open: the Contact budget bands show prices publicly with no to-confirm marker (founders to set them), and hero text contrast over the film.
