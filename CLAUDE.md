@@ -23,7 +23,7 @@ A clickable prototype of the Atelier Light design exists and is the visual refer
 
 Full values are in DESIGN-SPEC.md. Summary:
 
-- Colours (the green set is current, confirmed by the client 2026-12-16; values live in `:root` of `site/css/style.css`): plaster `#F2F0E4`, paper `#FAF8F0`, sand `#D3DEC6`, ink `#14180F`, muted ink `#4E5547`, line `#CBD0B8`, copper `#A5602F`, walnut `#7A5228`, button `#8F5428`, night (dark green) `#1B3226`. Supersedes the earlier plaster/black set.
+- Colours (the green set is current, confirmed by the client 2026-12-16; values and all shades live in `:root` of `site/css/style.css`): plaster `#F2F0E4`, paper `#FAF8F0`, sand `#D3DEC6`, ink `#14180F`, muted ink `#4E5547`, line `#CBD0B8`, copper `#A5602F`, walnut `#7A5228`, button `#8F5428`, night (dark green) `#1B3226`. Supersedes the earlier plaster/black set.
 - Type: Newsreader (headings, light), Hanken Grotesk (body), DM Mono (small labels). Self-host, subset to Latin.
 - Copper is for the main button, links and small details only. The dark film is the only dark moment above the footer and the closing call to action.
 - No heavy scroll animation or 3D. Allowed motion: the hero film, image hover scale, a cursor label on cards, the services hover preview. All stops under `prefers-reduced-motion`.
@@ -122,6 +122,8 @@ The site is partly built in this repo. Do NOT start from scratch.
 - [ ] Real-device checks (phone, Safari, slow network, screen reader)
 
 ## Decisions log
+
+- 2026-12-17: Hard-coded colours in CSS files, `<style>` blocks and `style` attributes moved into tokens in `:root` of `site/css/style.css` (32 shade tokens and 12 `-rgb` channel tokens used as `rgba(var(--paper-rgb),.8)`). Values are unchanged: computed colours of 6,633 elements on 10 pages at two widths were identical before and after. Rule from now: add colours only in `:root`. Still literal: SVG presentation attributes in HTML (20) and colour strings in `site/js` (57), plus meta `theme-color`. Some shade names are near-duplicates and could be merged, which would change the look slightly, so not done.
 
 - 2026-12-17: Hallmark audit (`design/hallmark-audit.md`, report only; the skill is installed locally and git-ignored, hooks NOT enabled) and its 10 real defects fixed: footer and standalone links now at least 24 px tall; every label raised to the 12.5 px floor (`.78rem`, including Elevation tabs, brief progress and captions, FIG labels, hero trust line, title block); hero height also set in `svh`; `transition: all` replaced by named properties (3 places); the brief tile focus ring no longer fades; hover frames and the services row animate `transform` instead of `inset` and `padding`; disabled send button and arrows show more than opacity; `overflow-x: clip` on html and body; Contact grid uses `minmax(0, …)`; straight apostrophes in prose made typographic. Not changed (deliberate brand choices, listed in the report): tracked capitals, DM Mono labels, italic word in headings, arrows in link labels, literal colours (worth moving into `:root` later). Re-tested: 100/100 behaviour and axe checks, no sideways scroll at 1440 or 390 px, enquiry worker test.
 

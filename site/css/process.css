@@ -4,31 +4,31 @@ html.rv .rev.in{opacity:1;transform:none}
 .px{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:start}
 .px-stage{display:none;position:sticky;top:108px}
 html.rv .px-stage{display:block}
-.px-board{position:relative;background:#1B3226;border:1px solid #1B3226;aspect-ratio:660/520;overflow:hidden}
-.px-board::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(242,240,228,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(242,240,228,.07) 1px,transparent 1px);background-size:32px 32px}
+.px-board{position:relative;background:var(--night);border:1px solid var(--night);aspect-ratio:660/520;overflow:hidden}
+.px-board::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(var(--plaster-rgb),.07) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--plaster-rgb),.07) 1px,transparent 1px);background-size:32px 32px}
 .px-svg{position:relative;width:100%;height:100%;display:block;transition:transform .5s ease-out}
 .px-svg g[data-st]{opacity:0;transition:opacity .7s ease}
 .px-svg g[data-st].on{opacity:1}
-.px-svg .wall{fill:#2F4A3A;stroke:#4A463E;stroke-width:1}
-.px-svg .wall2{fill:#3A5645;stroke:#4A463E;stroke-width:1}
-.px-svg .floor{fill:#16261D;stroke:#4A463E;stroke-width:1}
-.px-svg .ln{fill:none;stroke:#F2F0E4;stroke-width:1.3;stroke-linejoin:round}
-.px-svg .dash{fill:none;stroke:#F0A468;stroke-width:1.6;stroke-dasharray:5 5;stroke-linejoin:round}
-.px-svg .cn{fill:none;stroke:rgba(240,164,104,.5);stroke-width:1;stroke-dasharray:2 4}
-.px-svg .t{fill:#FFFFFF;stroke:#14120E;stroke-width:1}
-.px-svg .f{fill:#E6E1D4;stroke:#14120E;stroke-width:1}
-.px-svg .s{fill:#B3AC9B;stroke:#14120E;stroke-width:1}
-.px-svg .bk{fill:#524C42;stroke:#14120E;stroke-width:1}
-.px-svg .sl-t{fill:#B98A5C;stroke:#14120E;stroke-width:1}
-.px-svg .sl-f{fill:#86613F;stroke:#14120E;stroke-width:1}
-.px-svg .sl-s{fill:#5E4328;stroke:#14120E;stroke-width:1}
-.px-svg .cu-t{fill:#FFD7AE;stroke:#14120E;stroke-width:1}
-.px-svg .cu-f{fill:#F5A868;stroke:#14120E;stroke-width:1}
-.px-svg .cu-s{fill:#CC8147;stroke:#14120E;stroke-width:1}
-.px-svg .dm{fill:none;stroke:#F0A468;stroke-width:1.4}
-.px-svg text{font:500 13px var(--mono);fill:#F0A468;letter-spacing:.06em}
+.px-svg .wall{fill:var(--moss);stroke:var(--umber);stroke-width:1}
+.px-svg .wall2{fill:var(--moss-light);stroke:var(--umber);stroke-width:1}
+.px-svg .floor{fill:var(--night-deep);stroke:var(--umber);stroke-width:1}
+.px-svg .ln{fill:none;stroke:var(--plaster);stroke-width:1.3;stroke-linejoin:round}
+.px-svg .dash{fill:none;stroke:var(--copper-glow);stroke-width:1.6;stroke-dasharray:5 5;stroke-linejoin:round}
+.px-svg .cn{fill:none;stroke:rgba(var(--copper-glow-rgb),.5);stroke-width:1;stroke-dasharray:2 4}
+.px-svg .t{fill:var(--white);stroke:var(--char);stroke-width:1}
+.px-svg .f{fill:var(--oat);stroke:var(--char);stroke-width:1}
+.px-svg .s{fill:var(--stone-pale);stroke:var(--char);stroke-width:1}
+.px-svg .bk{fill:var(--umber-light);stroke:var(--char);stroke-width:1}
+.px-svg .sl-t{fill:var(--brass);stroke:var(--char);stroke-width:1}
+.px-svg .sl-f{fill:var(--oak);stroke:var(--char);stroke-width:1}
+.px-svg .sl-s{fill:var(--walnut-mid);stroke:var(--char);stroke-width:1}
+.px-svg .cu-t{fill:var(--lamp-pale);stroke:var(--char);stroke-width:1}
+.px-svg .cu-f{fill:var(--lamp-warm);stroke:var(--char);stroke-width:1}
+.px-svg .cu-s{fill:var(--brass-warm);stroke:var(--char);stroke-width:1}
+.px-svg .dm{fill:none;stroke:var(--copper-glow);stroke-width:1.4}
+.px-svg text{font:500 13px var(--mono);fill:var(--copper-glow);letter-spacing:.06em}
 .px-svg .glow{fill:url(#pxGl);}
-.px-svg .spill{fill:rgba(245,168,104,.4)}
+.px-svg .spill{fill:rgba(var(--lamp-warm-rgb),.4)}
 .px-meta{display:flex;justify-content:space-between;gap:16px;margin-top:12px;align-items:center}
 .px-steps{display:flex;gap:8px;margin-top:14px}
 .px-steps button{flex:1;font:500 .78rem var(--mono);letter-spacing:.06em;padding:.7em 0;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
@@ -38,8 +38,8 @@ html.rv .px-stage{display:block}
 .px-ch{min-height:62vh;display:flex;flex-direction:column;justify-content:center;padding:24px 0;border-top:1px solid var(--line)}
 .px-ch:first-child{border-top:0}
 .px-ch .ic{width:56px;height:56px;color:var(--ink);margin-bottom:6px}
-.px-ch .ic .cu{stroke:#A5602F}
-.px-ch .n{color:#7A5228}
+.px-ch .ic .cu{stroke:var(--copper)}
+.px-ch .n{color:var(--walnut)}
 .px-ch h2{font:300 clamp(2rem,4vw,3.4rem)/1.05 var(--display);letter-spacing:-.02em;margin:10px 0 14px}
 .px-ch p{max-width:44ch;margin:0}
 .px-ch h2,.px-ch p{opacity:.62;transition:opacity .5s}
@@ -72,15 +72,15 @@ html.rv .px-stage{display:block}
 .jn-tab:hover{background:var(--plaster)}
 .jn-tab:focus-visible{outline:2px solid var(--copper);outline-offset:-2px}
 .jn-tab .ic{width:44px;height:44px;grid-row:1/3}
-.jn-tab .ic .cu{stroke:#A5602F}
-.jn-tab .n{font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#7A5228}
+.jn-tab .ic .cu{stroke:var(--copper)}
+.jn-tab .n{font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--walnut)}
 .jn-tab h3{font:300 1.6rem/1.1 var(--display);margin:0;letter-spacing:-.01em}
 .jn-tab p{grid-column:2;margin:2px 0 0;max-height:0;overflow:hidden;opacity:0;transition:max-height .5s ease,opacity .4s ease}
 .jn-tab[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.jn-tab[aria-pressed=true] .n{color:#F0A468}
-.jn-tab[aria-pressed=true] .ic .cu{stroke:#F0A468}
+.jn-tab[aria-pressed=true] .n{color:var(--copper-glow)}
+.jn-tab[aria-pressed=true] .ic .cu{stroke:var(--copper-glow)}
 .jn-tab[aria-pressed=true] p{max-height:8em;opacity:1}
-.jn-tab::after{content:"";position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:#F0A468;transform:scaleX(0);transform-origin:left}
+.jn-tab::after{content:"";position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--copper-glow);transform:scaleX(0);transform-origin:left}
 .jn-tab[aria-pressed=true].run::after{animation:jnRun var(--jn,4.6s) linear forwards}
 @keyframes jnRun{to{transform:scaleX(1)}}
 html:not(.rv) .jn-tab p{max-height:none;opacity:1}
