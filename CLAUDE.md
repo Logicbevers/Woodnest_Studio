@@ -123,6 +123,8 @@ The site is partly built in this repo. Do NOT start from scratch.
 
 ## Decisions log
 
+- 2026-12-17: End-to-end review of the live site. Found: `/design/` returned Page not found because the `design` line in `.vercelignore` also matched `site/design/`; anchored to `/design` and `/prototype` (needs a push to reach the live site). Everything else passed (99 of 100 browser checks, the one failure being this). No email was sent.
+
 - 2026-12-17: Site deployed on Vercel at www.woodneststudio.com. Checked live: pages 200, unknown page 404, `.dev.vars` and `CLAUDE.md` not served, security headers present, empty enquiry 422, cross-site 403. No email sent from the live site yet. The `woodnest.example` placeholder is replaced by `https://www.woodneststudio.com`. `noindex` and the to-do markers stay until the client says to open the site to search.
 
 - 2026-12-17: Client asked for non-price wording instead of the placeholder budget bands. The brief now asks "Budget approach": Keep it simple, Balance cost and finish, Finish comes first, Not sure yet. The "placeholders" note was removed (it existed under the bands; the deep test review wrongly said there was no marker), and the "budget range/band" wording on Home, 404 and Process was reworded. Founders may want to change the option wording.
