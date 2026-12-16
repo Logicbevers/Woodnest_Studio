@@ -1,3 +1,9 @@
 node_modules
 .DS_Store
 _to_delete/
+
+# local design snapshots and scratch files
+design/images-before-sharpen/
+design/palette-before*/
+design/pre-*/
+design/_compare_crop.jpg
