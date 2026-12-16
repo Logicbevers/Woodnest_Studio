@@ -15,12 +15,12 @@
 </nav></div></header>
 <main id="main">
 <style>
- .brief{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,6vw,96px);align-items:start}
+ .brief{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,6vw,96px);align-items:start}
  @media(max-width:900px){.brief{grid-template-columns:1fr}}
  fieldset{border:0;padding:0;margin:0 0 30px}legend{font:500 .76rem var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);margin-bottom:12px;padding:0}
  .opts{display:flex;gap:8px;flex-wrap:wrap}
  .opt input{position:absolute;opacity:0;pointer-events:none}
- .opt span{display:inline-block;padding:.75em 1.15em;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:.95rem;transition:all .2s}
+ .opt span{display:inline-block;padding:.75em 1.15em;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:.95rem;transition:background-color .2s,border-color .2s,color .2s}
  .opt input:checked+span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
  .opt input:focus-visible+span{outline:2px solid var(--copper);outline-offset:2px}
  .opt span:hover{border-color:var(--ink)}

@@ -9,7 +9,7 @@
 .el path.dim{stroke:var(--ink2);stroke-width:.9}
 .el path.f{fill:#E9ECE1;stroke:none}.el path.f2{fill:#DDE2D1;stroke:none}.el path.tv{fill:#2A2722;stroke:none}
 .el path.g{fill:url(#elG);stroke:none}
-.el .t{font:11px var(--mono);fill:var(--ink2);letter-spacing:.08em}
+.el .t{font:.78rem var(--mono);fill:var(--ink2);letter-spacing:.08em}
 /* animated state only when JS is running */
 .el-js .sc:not(.done) path:not(.f):not(.f2):not(.tv):not(.g){stroke-dasharray:1;stroke-dashoffset:1}
 .el-js .sc:not(.done) .f,.el-js .sc:not(.done) .f2,.el-js .sc:not(.done) .tv{opacity:0}
@@ -19,7 +19,7 @@
 .el-js .sc.run .g{opacity:1;transition:opacity .7s ease 1.8s}
 .el figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;padding-top:12px}
 .el-tabs{display:flex;flex-wrap:wrap;gap:6px}
-.el-tabs button,.el-ctl{font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;background:transparent;color:var(--ink);border:1px solid var(--line);padding:9px 12px;min-height:40px;cursor:pointer}
+.el-tabs button,.el-ctl{font:.78rem var(--mono);letter-spacing:.1em;text-transform:uppercase;background:transparent;color:var(--ink);border:1px solid var(--line);padding:9px 12px;min-height:40px;cursor:pointer}
 .el-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .el-tabs button:hover,.el-ctl:hover{border-color:var(--ink)}
 .el-tabs button:focus-visible,.el-ctl:focus-visible{outline:2px solid #7A5228;outline-offset:2px}
