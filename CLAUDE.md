@@ -123,6 +123,8 @@ The site is partly built in this repo. Do NOT start from scratch.
 
 ## Decisions log
 
+- 2026-12-16: Hosting is Vercel (client decision), not Cloudflare. Added `api/enquiry.js` (adapter that reuses `worker/index.js`; env vars `RESEND_API_KEY`, `ENQUIRY_FROM`, `ENQUIRY_TO` set in the Vercel dashboard) and `vercel.json` (serves `site/`, security headers copied from `SECURITY`; `site/_headers` removed as it is Cloudflare-only). Adapter tested locally with Node (422, cross-site 403, 503 unconfigured); NOT tested on Vercel. `wrangler.jsonc` and the Worker stay as the shared handler. Keep `vercel.json` headers and `SECURITY` in step. The Open items line about Cloudflare/Worker deploy now means Vercel.
+
 - 2026-12-16: Found running the Worker locally (`npx wrangler dev`): the security headers added earlier only reached `/api/*`, because pages are served by the assets layer without calling the Worker. Added `site/_headers` (same values as `SECURITY` in `worker/index.js`; keep the two in step). Verified locally on a page: CSP, frame, HSTS present, and `/_headers` itself is not served. The enquiry endpoint locally: empty post 422, cross-site 403. A real send is not yet tested.
 
 - 2026-12-16: The real domain is woodneststudio.com (verified in Resend). The public and enquiry address changes from contact@woodnest.com to contact@woodneststudio.com on Contact, Privacy, Cookies, Terms and `ENQUIRY_TO` in `wrangler.jsonc`; sender will be `Woodnest Studio <enquiries@woodneststudio.com>` (secret `ENQUIRY_FROM`). Earlier entries below that mention woodnest.com are history. `woodnest.example` placeholders still to be replaced at launch.
