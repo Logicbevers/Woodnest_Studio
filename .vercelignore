@@ -1,0 +1,10 @@
+# keep secrets and working files out of direct Vercel uploads
+.dev.vars
+.env
+.env.*
+.wrangler
+.claude
+.agents
+node_modules
+design
+prototype
