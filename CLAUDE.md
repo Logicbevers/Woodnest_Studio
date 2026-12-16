@@ -115,13 +115,15 @@ The site is partly built in this repo. Do NOT start from scratch.
 - [ ] Company number, retention period, Terms details (deposit, payment, VAT, lead time, scope of fitting, cancellation and refunds, aftercare, insurance, complaints reply time)
 - [ ] Founders' portrait and "What to expect" statements; project names and boroughs with permission
 - [ ] Real filmed hero loop; finished kitchen photographs; day and night pair of one wall; original photo files for the best twelve
-- [ ] Process wording, FAQ answers, budget bands and areas list confirmed by founders
+- [ ] Process wording, FAQ answers, budget-approach wording and areas list confirmed by founders
 - [ ] Resend account, verified woodneststudio.com domain (verified 2026-12-16), `RESEND_API_KEY`, `ENQUIRY_FROM`, live test (`ENQUIRY_TO` is set to contact@woodneststudio.com; sender `enquiries@woodneststudio.com`); Turnstile only with approval
 - [ ] Domain and hosting: replace `woodnest.example`, remove `noindex`, hide the to-do markers button, deploy and re-test on the live Worker
 - [ ] Solicitor check of Privacy, Cookies and Terms; Google Business Profile; written permission for the puja unit photos
 - [ ] Real-device checks (phone, Safari, slow network, screen reader)
 
 ## Decisions log
+
+- 2026-12-17: Client asked for non-price wording instead of the placeholder budget bands. The brief now asks "Budget approach": Keep it simple, Balance cost and finish, Finish comes first, Not sure yet. The "placeholders" note was removed (it existed under the bands; the deep test review wrongly said there was no marker), and the "budget range/band" wording on Home, 404 and Process was reworded. Founders may want to change the option wording.
 
 - 2026-12-17: Deep test pass, then three fixes: (1) `.vercelignore` added so a direct Vercel CLI upload cannot include `.dev.vars`, `design/` or `prototype/`; (2) the hero film now has a Pause/Play button, top right, shown only when the film loads (WCAG 2.2.2; Home and 404); (3) while the phone menu is open the rest of the page is `inert`, so keyboard focus stays in the header. Still open: the Contact budget bands show prices publicly with no to-confirm marker (founders to set them), and hero text contrast over the film.
 
