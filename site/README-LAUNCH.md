@@ -4,8 +4,8 @@ Plain HTML/CSS/JS. No framework, no third-party requests, fonts self-hosted. Ser
 Local test: `cd site && python3 -m http.server 8099`
 
 ## Test results (local, headless Chrome)
-- axe-core (WCAG 2 A/AA + best practice): 0 violations on all 5 pages
-- Lighthouse, launch mode: Home 94 perf / 100 a11y / 100 best-practice / 100 SEO; Work 100 / 100 / 100 / 100
+- axe-core (WCAG 2 A/AA, 2.1, 2.2 AA + best practice): 0 violations on 9 pages at 1440, 768 and 390 px (2026-12-16)
+- Lighthouse, mobile, local, noindex on (so SEO shows 69 until launch): perf Home 92, Work 94, Process 97, About 96, Contact 92; accessibility 100 and best practices 100 everywhere; CLS 0
 - No horizontal scroll at 390 px; filter, deep-link (#studies), lightbox, keyboard and brief form tested; gallery works with JavaScript off
 
 ## Before launch (all marked with dashed copper "to-do" tags on the pages)

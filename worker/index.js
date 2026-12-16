@@ -8,6 +8,10 @@ const clean = (v, n) => String(v ?? '').replace(/\r/g, '').trim().slice(0, n);
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 
 export async function handleEnquiry(request, env) {
+  // Browsers send Origin on cross-site posts: refuse those, and oversized bodies.
+  const origin = request.headers.get('origin');
+  if (origin && origin !== new URL(request.url).origin) return json({ ok: false, error: 'forbidden' }, 403);
+  if (Number(request.headers.get('content-length') || 0) > 20000) return json({ ok: false, error: 'too_large' }, 413);
   const ct = request.headers.get('content-type') || '';
   let raw;
   try {
@@ -25,14 +29,15 @@ export async function handleEnquiry(request, env) {
 
   const text = Object.entries(FIELDS).filter(([k]) => d[k]).map(([k, l]) => `${l}: ${d[k]}`).join('\n');
   const subject = `New brief: ${d.type || 'enquiry'}${d.area ? ' - ' + d.area : ''}`.replace(/[\r\n]+/g, ' ');
-  const res = await fetch('https://api.resend.com/emails', {
+  let res;
+  try { res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       from: env.ENQUIRY_FROM, to: env.ENQUIRY_TO, subject, text,
       ...(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.contact) ? { reply_to: d.contact } : {}),
     }),
-  });
+  }); } catch { return json({ ok: false, error: 'send_failed' }, 502); }
   return res.ok ? json({ ok: true }) : json({ ok: false, error: 'send_failed' }, 502);
 }
 

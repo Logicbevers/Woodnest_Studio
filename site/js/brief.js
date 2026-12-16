@@ -30,7 +30,7 @@ function draw(){
  if(t)s+=piece(t)+dims();
  if(w&&w!=='Just exploring')s+='<g class="fd" style="--d:1.1s"><circle class="c" cx="268" cy="22" r="9"/><path class="c" d="M263 22l4 4 7-8"/></g>';
  svg.innerHTML=s;
- if(tbN)tbN.textContent=t||'Not chosen yet';if(tbR)tbR.textContent=r||'Not chosen yet';
+ if(tbN)tbN.textContent=t||'\u2014';if(tbR)tbR.textContent=r||'\u2014';
  var want=PH[t]||DEF;if(bh&&want!==curImg){curImg=want;bh.style.opacity=0;setTimeout(function(){bh.src='/images/'+want;bh.onload=function(){bh.style.opacity=1}},300)}
 }
 function prog(){
