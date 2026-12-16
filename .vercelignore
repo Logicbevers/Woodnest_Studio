@@ -6,5 +6,5 @@
 .claude
 .agents
 node_modules
-design
-prototype
+/design
+/prototype
