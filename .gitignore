@@ -12,3 +12,4 @@ design/_compare_crop.jpg
 .dev.vars
 .env
 .env.*
+.wrangler/
