@@ -2,11 +2,12 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 import pathlib
-F="/home/claude/real/fonts/node_modules/@fontsource/"
+F=str(pathlib.Path(__file__).resolve().parent.parent/"site"/"fonts")+"/"
 def load(p): 
     f=TTFont(p); f.flavor=None; return f
-news=load(F+"newsreader/files/newsreader-latin-400-normal.woff")
-mono=load(F+"dm-mono/files/dm-mono-latin-500-normal.woff")
+news=load(F+"newsreader-latin-400-normal.woff2")
+mono=load(F+"dm-mono-latin-500-normal.woff2")
+n3=load(F+"newsreader-latin-300-normal.woff2"); n3i=load(F+"newsreader-latin-300-italic.woff2")
 def text_path(font,text,size,track=0.0,x0=0,y0=0):
     gs=font.getGlyphSet(); cmap=font.getBestCmap(); upm=font["head"].unitsPerEm; s=size/upm
     x=x0; d=[]
@@ -38,26 +39,25 @@ def horizontal(ink,lit,bg=None,desc=True,pad=0):
     s+=f'<path d="{word}" fill="{ink}"/>'
     if desc: s+=f'<path d="{dsc}" fill="{ink}" opacity=".72"/>'
     return s+"</svg>", W
+def header(ink,lit,sub=None):
+    """Header and footer lockup: mark + "Woodnest" (Newsreader 300) + "Studio" (Newsreader 300 italic), one line."""
+    sub=sub or ("#5C574D" if ink=="#14120E" else "#CFC9BC")
+    x0=56+20; a,ae=text_path(n3,"Woodnest",40,-0.005,x0,40); b,be=text_path(n3i,"Studio",40,-0.005,ae+9,40)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {be:.0f} 56" role="img" aria-label="Woodnest Studio">'
+            +mark(0,0,56,ink,lit)+f'<path d="{a}" fill="{ink}"/><path d="{b}" fill="{sub}"/></svg>'), be
 def stacked(ink,lit,bg):
-    word,wend=text_path(news,"WOODNEST",44,0.18,0,0); dsc,dend=text_path(mono,"STUDIO · BESPOKE JOINERY",9.5,0.22,0,0)
-    W=420;H=250; ms=96
-    s=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}"><rect width="100%" height="100%" fill="{bg}"/>'
-    s+=mark((W-ms)/2,36,ms,ink,lit)
-    w2,we=text_path(news,"WOODNEST",44,0.18,(W-wend)/2,186); d2,de=text_path(mono,"STUDIO · BESPOKE JOINERY",9.5,0.22,(W-dend)/2,214)
-    s+=f'<path d="{w2}" fill="{ink}"/><path d="{d2}" fill="{ink}" opacity=".72"/></svg>'
-    return s
-out=pathlib.Path("/home/claude/real/brand"); 
+    sub="#5C574D" if ink=="#14120E" else "#CFC9BC"
+    a,ae=text_path(n3,"Woodnest",52,-0.005,0,0); b,be=text_path(n3i,"Studio",52,-0.005,ae+11,0)
+    W=420;H=250; ms=96; tw=be; x=(W-tw)/2
+    a,ae=text_path(n3,"Woodnest",52,-0.005,x,190); b,be=text_path(n3i,"Studio",52,-0.005,ae+11,190)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="Woodnest Studio"><rect width="100%" height="100%" fill="{bg}"/>'
+            +mark((W-ms)/2,40,ms,ink,lit)+f'<path d="{a}" fill="{ink}"/><path d="{b}" fill="{sub}"/></svg>')
+out=pathlib.Path(__file__).resolve().parent.parent/"site"/"brand"
 INK,PAPER,COP,COPL="#14120E","#F6F4EF","#A5602F","#D9915A"
-(out/"woodnest-logo-horizontal-dark.svg").write_text(horizontal(INK,COP)[0])      # for light backgrounds
-(out/"woodnest-logo-horizontal-light.svg").write_text(horizontal(PAPER,COPL)[0])  # for dark backgrounds
+(out/"woodnest-logo-horizontal-dark.svg").write_text(header(INK,COP)[0])      # for light backgrounds
+(out/"woodnest-logo-horizontal-light.svg").write_text(header(PAPER,COPL)[0])  # for dark backgrounds
 (out/"woodnest-logo-stacked.svg").write_text(stacked(INK,COP,"#EDEAE3"))
 (out/"woodnest-mark.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">'+mark(0,0,48,INK,COP,"#EDEAE3")+'</svg>')
 (out/"favicon.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="9" fill="{INK}"/>'+mark(8,8,32,PAPER,COPL)+'</svg>')
-(out/"woodnest-logo-header-dark.svg").write_text(horizontal(INK,COP,desc=False)[0])
-(out/"woodnest-logo-header-light.svg").write_text(horizontal(PAPER,COPL,desc=False)[0])
-# inline versions for the site (currentColor) 
-mk=mark(0,0,56,"currentColor","var(--copper-lit,#C27C48)")
-word,wend=text_path(news,"WOODNEST",34,0.16,78,34); dsc,dend=text_path(mono,"STUDIO · BESPOKE JOINERY",8.6,0.2,78,54)
-W=max(wend,dend)
-inline=f'<svg class="logo-svg" viewBox="0 0 {W:.0f} 56" aria-hidden="true" focusable="false">{mk}<path d="{word}" fill="currentColor"/><path class="logo-desc" d="{dsc}" fill="currentColor"/></svg>'
-(out/"inline-logo.svg.html").write_text(inline); print("W",W, len(inline))
+(out/"woodnest-logo-header-dark.svg").write_text(header(INK,COP)[0])
+(out/"woodnest-logo-header-light.svg").write_text(header(PAPER,COPL)[0])
