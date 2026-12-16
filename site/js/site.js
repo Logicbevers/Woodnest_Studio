@@ -52,7 +52,7 @@ var form=$('#briefForm');
 if(form){var sum=$('#sum'),LBL={type:'Need',room:'Room',when:'Timing',budget:'Budget',name:'Name',contact:'Contact',area:'Area',note:'Notes'};
  var data=function(){var d={};new FormData(form).forEach(function(v,k){v=String(v).trim();if(v)d[k]=v;});return d;};
  var esc=function(s){return s.replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c];});};
- var render=function(){var d=data();sum.innerHTML=Object.keys(LBL).map(function(k){return '<div><dt>'+LBL[k]+'</dt><dd>'+(d[k]?esc(d[k]):'<span style="color:var(--ink2)">Not chosen yet</span>')+'</dd></div>';}).join('');};
+ var render=function(){var d=data();var rows=Object.keys(LBL).filter(function(k){return d[k];}).map(function(k){return '<div><dt>'+LBL[k]+'</dt><dd>'+esc(d[k])+'</dd></div>';});sum.innerHTML=rows.length?rows.join(''):'<div><dd style="color:var(--ink2)">Your choices appear here as you make them.</dd></div>';};
  form.addEventListener('input',render);form.addEventListener('change',render);render();
  form.addEventListener('submit',function(e){e.preventDefault();var d=data(),err=$('#formErr'),btn=$('#sendBtn'),fail=$('#fail'),ok=$('#done');
   err.style.display='none';fail.style.display='none';
@@ -62,8 +62,16 @@ if(form){var sum=$('#sum'),LBL={type:'Need',room:'Room',when:'Timing',budget:'Bu
   fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.assign({website:form.elements.website.value},d))})
    .then(function(r){if(!r.ok)throw new Error(r.status);form.reset();render();ok.style.display='block';ok.focus();btn.style.display='none';})
    .catch(function(){$('#briefText').textContent=t;fail.style.display='block';fail.focus();btn.disabled=false;btn.textContent='Send my brief';});});
+ var cf=/[?&]cfg=([^&]+)/.exec(location.search),nt=$('#f-note');if(cf&&nt&&!nt.value){nt.value=decodeURIComponent(cf[1].replace(/\+/g,' ')).slice(0,400);}
+ var rm=/[?&]room=([^&]+)/.exec(location.search);if(rm){var rv=decodeURIComponent(rm[1].replace(/\+/g,' '));$$('input[name="type"]',form).forEach(function(r){if(r.value===rv){r.checked=true;}});render();}
  if(/[?&]sent=1/.test(location.search)){$('#done').style.display='block';$('#sendBtn').style.display='none';}
  if(/[?&]error=1/.test(location.search)){$('#formErr').textContent='Your brief could not be sent. Please try again.';$('#formErr').style.display='block';}
  $('#copyBrief').addEventListener('click',function(){var t=$('#briefText').textContent,out=$('#copied');
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){out.textContent='Copied';},function(){out.textContent='Select the text and copy it';});}else{out.textContent='Select the text and copy it';}});}
+
+/* header button: drawn outline, once */
+(function(){var b=document.querySelector('.nav .btn');if(!b||/^\/contact/.test(location.pathname))return;
+ var NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg'),r=document.createElementNS(NS,'rect');
+ s.setAttribute('class','pen');s.setAttribute('aria-hidden','true');s.setAttribute('focusable','false');r.setAttribute('pathLength','1');s.appendChild(r);b.appendChild(s);
+ var rd=matchMedia('(prefers-reduced-motion: reduce)').matches;setTimeout(function(){b.classList.add('pen-on');},rd?0:1800);})();
 })();

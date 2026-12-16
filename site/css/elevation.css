@@ -1,0 +1,28 @@
+/* Home section 01 — "Drawn for the room": flat joiner's elevation, plays once */
+.el{position:relative;margin:0}
+.el-board{background:var(--paper);border:1px solid var(--line);padding:clamp(8px,2vw,18px)}
+.el svg{display:block;width:100%;height:auto;transition:opacity .25s ease}
+.el svg.sw{opacity:0}
+.el .sc{display:none}.el .sc.on{display:inline}
+.el path{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.el path.cu{stroke:var(--copper);stroke-width:1.8}
+.el path.dim{stroke:var(--ink2);stroke-width:.9}
+.el path.f{fill:#E9ECE1;stroke:none}.el path.f2{fill:#DDE2D1;stroke:none}.el path.tv{fill:#2A2722;stroke:none}
+.el path.g{fill:url(#elG);stroke:none}
+.el .t{font:11px var(--mono);fill:var(--ink2);letter-spacing:.08em}
+/* animated state only when JS is running */
+.el-js .sc:not(.done) path:not(.f):not(.f2):not(.tv):not(.g){stroke-dasharray:1;stroke-dashoffset:1}
+.el-js .sc:not(.done) .f,.el-js .sc:not(.done) .f2,.el-js .sc:not(.done) .tv{opacity:0}
+.el-js .sc:not(.done) .g{opacity:0}
+.el-js .sc.run path:not(.f):not(.f2):not(.tv):not(.g){stroke-dashoffset:0;transition:stroke-dashoffset .7s ease var(--d)}
+.el-js .sc.run .f,.el-js .sc.run .f2,.el-js .sc.run .tv{opacity:1;transition:opacity .5s ease 1.3s}
+.el-js .sc.run .g{opacity:1;transition:opacity .7s ease 1.8s}
+.el figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;padding-top:12px}
+.el-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.el-tabs button,.el-ctl{font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;background:transparent;color:var(--ink);border:1px solid var(--line);padding:9px 12px;min-height:40px;cursor:pointer}
+.el-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.el-tabs button:hover,.el-ctl:hover{border-color:var(--ink)}
+.el-tabs button:focus-visible,.el-ctl:focus-visible{outline:2px solid #7A5228;outline-offset:2px}
+.el-note{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap;padding-top:8px;color:var(--ink2)}
+.el-note a{color:#7A5228}
+@media (max-width:520px){.el-tabs button{padding:9px 10px}}
