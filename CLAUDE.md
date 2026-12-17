@@ -123,6 +123,9 @@ The site is partly built in this repo. Do NOT start from scratch.
 
 ## Decisions log
 
+- 2026-12-17: Emulated phone test (320, 390, 430 px, touch). Features all worked. Fixed: at 320 px the WhatsApp button in the bottom bar ran off screen; buttons, filter chips and FAQ questions now have comfortable tap sizes on touch screens. Real iPhone and Android checks still open.
+
+
 - 2026-12-17: At the client's suggestion the header shows an outlined "Call us" button (tel: link) instead of the written phone number; the number stays in the footer and on Contact.
 
 
