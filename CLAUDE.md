@@ -123,6 +123,8 @@ The site is partly built in this repo. Do NOT start from scratch.
 
 ## Decisions log
 
+- 2026-12-17: Client supplied the full Terms and Conditions (21 sections). Put on `/terms/` word for word, with a "Last updated: 17 December 2026" line, and the page published again (footer links, sitemap, `.vercelignore` line removed). This replaces the earlier draft, including its `tbc` markers and the registered office address. Not in the new text and still needed: company number and registered office (normally required on a UK company website). Solicitor check still open.
+
 - 2026-12-17: Terms page hidden at the client's request: footer links removed from all pages, dropped from the sitemap, and `/site/terms` added to `.vercelignore` so it is not deployed. The page file stays. To restore: delete that line, put `<a href="/terms/">Terms and conditions</a>` back after the Cookie policy link and re-add the sitemap entry.
 
 - 2026-12-17: End-to-end review of the live site. Found: `/design/` returned Page not found because the `design` line in `.vercelignore` also matched `site/design/`; anchored to `/design` and `/prototype` (needs a push to reach the live site). Everything else passed (99 of 100 browser checks, the one failure being this). No email was sent.
