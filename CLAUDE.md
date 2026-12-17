@@ -123,6 +123,8 @@ The site is partly built in this repo. Do NOT start from scratch.
 
 ## Decisions log
 
+- 2026-12-18: SEO round from the client's build plan (SEO only). The client says the founders have confirmed the Process and About wording, so the draft labels are removed (this covers the process steps, finish options, FAQ answers and the three statements). Rooms headings rewritten as local search phrases; 'Areas we cover' added to Home and every footer (the borough list already on the Process FAQ); breadcrumb data on five pages and FAQ data on Process; a share image per main page; descriptive alt text on the Rooms photos; 404 business data and its unfinished Kitchens row removed; sitemap dates. Legal pages stay noindex (client's choice over the plan). Not done: new titles (approved copy not supplied), room paragraphs (founders' words needed), review markup, analytics.
+
 - 2026-12-18: Client wants the hero film playing by default. It now also plays with data saver or reduced motion on (an exception to "all motion stops under prefers-reduced-motion", for the film only; the Pause button remains). If a device blocks autoplay it starts on the first touch.
 
 
