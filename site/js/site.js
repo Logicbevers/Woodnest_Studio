@@ -13,11 +13,13 @@ matchMedia('(min-width:821px)').addEventListener('change',function(e){if(e.match
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);burger.focus();}});
 /* hero video */
 var hv=$('#heroVideo');
-/* film on every screen, phones included; still picture only for reduced motion or data saver.
+/* film plays by default for everyone (client decision 2026-12-18), with a Pause button.
    On phones it starts after the page has loaded, so the poster paints first. */
-if(hv&&!reduce&&!(navigator.connection&&navigator.connection.saveData)){
+if(hv){
 ['webm','mp4'].forEach(function(t){var s=document.createElement('source');s.src=hv.dataset[t];s.type='video/'+t;hv.appendChild(s);});
-var go=function(){hv.muted=true;hv.load();hv.play().catch(function(){});};
+/* if the device blocks autoplay (e.g. iPhone Low Power Mode), start on the first touch or click */
+var wake=function(e){removeEventListener('touchend',wake);removeEventListener('click',wake);if(e.target.id!=='heroPause')hv.play().catch(function(){});};
+var go=function(){hv.muted=true;hv.autoplay=true;hv.load();hv.play().catch(function(){addEventListener('touchend',wake);addEventListener('click',wake);});};
 if(matchMedia('(min-width:760px)').matches||document.readyState==='complete')go();else addEventListener('load',go);
 /* pause control for the looping film (WCAG 2.2.2) */
 var hp=$('#heroPause');
