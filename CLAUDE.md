@@ -123,6 +123,8 @@ The site is partly built in this repo. Do NOT start from scratch.
 
 ## Decisions log
 
+- 2026-12-17: Client supplied the full Privacy Policy (19 sections). Put on `/privacy/` word for word with a "Last updated: 17 December 2026" line, replacing the draft and its `tbc` markers. It gives company number 16856230 and registered office 33 Pinglestone Close, Harmondsworth, West Drayton, UB7 0DJ, so these are now public (supersedes the 2026-12-14 decision to keep the address off the site). Note: it describes analytics, marketing cookies and cookie settings that the site does not have. Solicitor check still open.
+
 - 2026-12-17: Client supplied the full Terms and Conditions (21 sections). Put on `/terms/` word for word, with a "Last updated: 17 December 2026" line, and the page published again (footer links, sitemap, `.vercelignore` line removed). This replaces the earlier draft, including its `tbc` markers and the registered office address. Not in the new text and still needed: company number and registered office (normally required on a UK company website). Solicitor check still open.
 
 - 2026-12-17: Terms page hidden at the client's request: footer links removed from all pages, dropped from the sitemap, and `/site/terms` added to `.vercelignore` so it is not deployed. The page file stays. To restore: delete that line, put `<a href="/terms/">Terms and conditions</a>` back after the Cookie policy link and re-add the sitemap entry.
