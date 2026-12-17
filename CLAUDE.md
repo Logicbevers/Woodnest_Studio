@@ -123,6 +123,9 @@ The site is partly built in this repo. Do NOT start from scratch.
 
 ## Decisions log
 
+- 2026-12-17: At the client's suggestion the header shows an outlined "Call us" button (tel: link) instead of the written phone number; the number stays in the footer and on Contact.
+
+
 - 2026-12-17: Fixes from the client's SEO plan: phone number in the desktop header (hidden 821 to 1000 px) and a Call button in the phone bar; "By room" text under the Work gallery (describes only what the photos show); "What happens next" on Contact (wording from Terms section 4); titles under 60 characters; Privacy, Cookies and Terms set to `noindex,follow` and dropped from the sitemap (supersedes the earlier SEO entry for those pages). Project list with boroughs skipped for now.
 
 
