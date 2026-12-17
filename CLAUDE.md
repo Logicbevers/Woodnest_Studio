@@ -116,12 +116,15 @@ The site is partly built in this repo. Do NOT start from scratch.
 - [ ] Founders' portrait and "What to expect" statements; project names and boroughs with permission
 - [ ] Real filmed hero loop; finished kitchen photographs; day and night pair of one wall; original photo files for the best twelve
 - [ ] Process wording, FAQ answers, budget-approach wording and areas list confirmed by founders
-- [ ] Resend account, verified woodneststudio.com domain (verified 2026-12-16), `RESEND_API_KEY`, `ENQUIRY_FROM`, live test (`ENQUIRY_TO` is set to contact@woodneststudio.com; sender `enquiries@woodneststudio.com`); Turnstile only with approval
+- [x] Resend, domain and Vercel email settings: live test passed 2026-12-17. Turnstile only with approval
 - [ ] Domain and hosting: replace `woodnest.example`, remove `noindex`, hide the to-do markers button, deploy and re-test on the live Worker
 - [ ] Solicitor check of Privacy, Cookies and Terms; Google Business Profile; written permission for the puja unit photos
 - [ ] Real-device checks (phone, Safari, slow network, screen reader)
 
 ## Decisions log
+
+- 2026-12-17: Live enquiry test passed: the client sent a brief from the live Contact page and it arrived at contact@woodneststudio.com.
+
 
 - 2026-12-17: Footer shortened back to the company name at the client's request. Number, registered office and "Registered in England and Wales" are on `/terms/` (number and office also on `/privacy/`), which meets the website disclosure rule without repeating the address on every page.
 
