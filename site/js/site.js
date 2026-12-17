@@ -13,10 +13,12 @@ matchMedia('(min-width:821px)').addEventListener('change',function(e){if(e.match
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);burger.focus();}});
 /* hero video */
 var hv=$('#heroVideo');
-/* film only on wide screens, no reduced-motion, no data-saver; phones keep the poster still */
-if(hv&&!reduce&&matchMedia('(min-width:760px)').matches&&!(navigator.connection&&navigator.connection.saveData)){
+/* film on every screen, phones included; still picture only for reduced motion or data saver.
+   On phones it starts after the page has loaded, so the poster paints first. */
+if(hv&&!reduce&&!(navigator.connection&&navigator.connection.saveData)){
 ['webm','mp4'].forEach(function(t){var s=document.createElement('source');s.src=hv.dataset[t];s.type='video/'+t;hv.appendChild(s);});
-hv.load();hv.play().catch(function(){});
+var go=function(){hv.muted=true;hv.load();hv.play().catch(function(){});};
+if(matchMedia('(min-width:760px)').matches||document.readyState==='complete')go();else addEventListener('load',go);
 /* pause control for the looping film (WCAG 2.2.2) */
 var hp=$('#heroPause');
 if(hp){var lab=function(){hp.textContent=hv.paused?'Play film':'Pause film';};hp.hidden=false;hv.addEventListener('play',lab);hv.addEventListener('pause',lab);

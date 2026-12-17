@@ -30,7 +30,7 @@ Full values are in DESIGN-SPEC.md. Summary:
 
 ## Hero film
 
-- Muted, looping, 15 s, 1920x1080, MP4 plus WebM (about 3 MB each), poster image, still for phones, slow connections and reduced motion.
+- Muted, looping, 15 s, 1920x1080, MP4 plus WebM (about 3 MB each), poster image, still for data saver and reduced motion (phones play the film since 2026-12-18).
 - Current film is built from five straightened photos of finished rooms with a slow push-in and a "lights come on" ramp on the real LED glow. It is a stand-in for a real filmed loop. When the founders film 10 to 15 s of one finished room (see TRUST-AND-SHOOT-KIT.md), swap it in with the same spec.
 - Only Woodnest's own footage. Never stock or AI video.
 
@@ -122,6 +122,9 @@ The site is partly built in this repo. Do NOT start from scratch.
 - [ ] Real-device checks (phone, Safari, slow network, screen reader)
 
 ## Decisions log
+
+- 2026-12-18: The hero film now plays on phones too (Home and 404), at the client's request; before, phones showed the still picture on purpose. It starts after the page has loaded and has the Pause button. Data saver and reduced motion still get the still. Costs about 3 MB of mobile data per first visit; no smaller phone version yet.
+
 
 - 2026-12-17: Emulated phone test (320, 390, 430 px, touch). Features all worked. Fixed: at 320 px the WhatsApp button in the bottom bar ran off screen; buttons, filter chips and FAQ questions now have comfortable tap sizes on touch screens. Real iPhone and Android checks still open.
 
