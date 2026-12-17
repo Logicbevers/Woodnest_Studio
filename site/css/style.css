@@ -400,3 +400,8 @@ footer .ft-leg{display:flex;gap:6px 22px;flex-wrap:wrap}
 
 /* link targets: standalone text links reach 24px */
 .jn-more a,.el-note a{display:inline-block;padding:4px 0}
+
+/* phone number in the header */
+.nav .nav-tel{white-space:nowrap}
+@media(min-width:821px) and (max-width:1000px){.nav .nav-tel{display:none}}
+@media(max-width:820px){.sticky-cta .btn{white-space:nowrap;padding-inline:.9em}}
