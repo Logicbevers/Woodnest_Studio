@@ -123,6 +123,9 @@ The site is partly built in this repo. Do NOT start from scratch.
 
 ## Decisions log
 
+- 2026-12-17: Added, with the client's approval, one sentence at the top of `/cookies/`: the site sets no cookies and only stores a temporary (session storage) flag so the intro plays once per visit. Update it if analytics or any cookie is added.
+
+
 - 2026-12-17: Client supplied the full Cookie Policy. Put on `/cookies/` word for word, replacing the draft. It describes a consent banner, cookie settings, analytics and marketing cookies that the site does not have; the draft's true statement (no cookies, one session-storage flag for the intro) is no longer on the page. To be trimmed or confirmed by the solicitor.
 
 - 2026-12-17: At the client's request, company number 16856230 and the registered office are now in every page footer and in section 2 of `/terms/` (an addition to the client's Terms wording).
