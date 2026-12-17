@@ -123,6 +123,9 @@ The site is partly built in this repo. Do NOT start from scratch.
 
 ## Decisions log
 
+- 2026-12-17: SEO pass at the client's request. Site opened to search (`noindex` removed from all pages except 404 and the `/design/` redirect), to-do markers button removed, page titles and two descriptions rewritten for local searches, business structured data extended (email, services; no street address), bare domain redirects to www (`vercel.json`), two unanswered FAQ questions removed and "changes during the project" answered from the client's Terms section 5. Draft labels on Process and About stay until the founders confirm the wording. Marketing plan in `design/LEAD-PLAN.md`. No analytics or third-party scripts added.
+
+
 - 2026-12-17: Live enquiry test passed: the client sent a brief from the live Contact page and it arrived at contact@woodneststudio.com.
 
 

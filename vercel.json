@@ -2,6 +2,9 @@
   "outputDirectory": "site",
   "framework": null,
   "buildCommand": null,
+  "redirects": [
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "woodneststudio.com" }], "destination": "https://www.woodneststudio.com/$1", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",
