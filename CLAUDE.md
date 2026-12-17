@@ -123,6 +123,9 @@ The site is partly built in this repo. Do NOT start from scratch.
 
 ## Decisions log
 
+- 2026-12-17: Footer shortened back to the company name at the client's request. Number, registered office and "Registered in England and Wales" are on `/terms/` (number and office also on `/privacy/`), which meets the website disclosure rule without repeating the address on every page.
+
+
 - 2026-12-17: Added, with the client's approval, one sentence at the top of `/cookies/`: the site sets no cookies and only stores a temporary (session storage) flag so the intro plays once per visit. Update it if analytics or any cookie is added.
 
 
