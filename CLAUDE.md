@@ -123,6 +123,10 @@ The site is partly built in this repo. Do NOT start from scratch.
 
 ## Decisions log
 
+- 2026-12-17: Client supplied the full Cookie Policy. Put on `/cookies/` word for word, replacing the draft. It describes a consent banner, cookie settings, analytics and marketing cookies that the site does not have; the draft's true statement (no cookies, one session-storage flag for the intro) is no longer on the page. To be trimmed or confirmed by the solicitor.
+
+- 2026-12-17: At the client's request, company number 16856230 and the registered office are now in every page footer and in section 2 of `/terms/` (an addition to the client's Terms wording).
+
 - 2026-12-17: Client supplied the full Privacy Policy (19 sections). Put on `/privacy/` word for word with a "Last updated: 17 December 2026" line, replacing the draft and its `tbc` markers. It gives company number 16856230 and registered office 33 Pinglestone Close, Harmondsworth, West Drayton, UB7 0DJ, so these are now public (supersedes the 2026-12-14 decision to keep the address off the site). Note: it describes analytics, marketing cookies and cookie settings that the site does not have. Solicitor check still open.
 
 - 2026-12-17: Client supplied the full Terms and Conditions (21 sections). Put on `/terms/` word for word, with a "Last updated: 17 December 2026" line, and the page published again (footer links, sitemap, `.vercelignore` line removed). This replaces the earlier draft, including its `tbc` markers and the registered office address. Not in the new text and still needed: company number and registered office (normally required on a UK company website). Solicitor check still open.
