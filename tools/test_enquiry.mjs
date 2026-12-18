@@ -24,7 +24,7 @@ globalThis.fetch = async () => new Response('', { status: 500 });
 r = await post({ name: 'A', contact: '07000' }); assert.equal(r.status, 502);
 
 r = await worker.fetch(new Request('http://x/api/enquiry', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'name=A&contact=07000' }), { ...env, EMAIL_DRY_RUN: '1' });
-assert.equal(r.status, 303); assert.match(r.headers.get('location'), /sent=1/);
+assert.equal(r.status, 303); assert.match(r.headers.get('location'), /thank-you/);
 
 r = await worker.fetch(new Request('http://x/api/enquiry'), env); assert.equal(r.status, 405);
 r = await worker.fetch(new Request('http://x/'), env); assert.equal(await r.text(), 'asset');

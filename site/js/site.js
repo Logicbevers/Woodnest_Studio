@@ -71,7 +71,7 @@ if(form){var sum=$('#sum'),LBL={type:'Need',room:'Room',when:'Timing',budget:'Bu
   var t=Object.keys(LBL).filter(function(k){return d[k];}).map(function(k){return LBL[k]+': '+d[k];}).join('\n');
   btn.disabled=true;btn.textContent='Sending...';
   fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.assign({website:form.elements.website.value},d))})
-   .then(function(r){if(!r.ok)throw new Error(r.status);form.reset();render();ok.style.display='block';ok.focus();btn.style.display='none';})
+   .then(function(r){if(!r.ok)throw new Error(r.status);location.href='/thank-you/';})
    .catch(function(){$('#briefText').textContent=t;fail.style.display='block';fail.focus();btn.disabled=false;btn.textContent='Send my brief';});});
  var dec=function(s){try{return decodeURIComponent(s.replace(/\+/g,' '));}catch(e){return '';}};
  var cf=/[?&]cfg=([^&]+)/.exec(location.search),nt=$('#f-note');if(cf&&nt&&!nt.value){nt.value=dec(cf[1]).slice(0,400);}

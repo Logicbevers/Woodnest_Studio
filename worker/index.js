@@ -69,7 +69,7 @@ async function route(request, env) {
       const res = await handleEnquiry(request, env);
       // No-JS form post: redirect back with a flag instead of showing raw JSON.
       if (!(request.headers.get('accept') || '').includes('json')) {
-        return Response.redirect(new URL(res.ok ? '/contact/?sent=1' : '/contact/?error=1', request.url), 303);
+        return Response.redirect(new URL(res.ok ? '/thank-you/' : '/contact/?error=1', request.url), 303);
       }
       return res;
     }
