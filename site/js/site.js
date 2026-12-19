@@ -51,7 +51,7 @@ document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'
 /* work filter */
 var grid=$('#grid');
 if(grid){grid.setAttribute('data-lbgroup','');
- var CATS=['all','wardrobes','media','studies','libraries','bedrooms'];
+ var CATS=['all','wardrobes','media','studies','libraries','kitchens','bedrooms'];
  var apply=function(){var k=(location.hash||'#all').slice(1);if(CATS.indexOf(k)<0)k='all';
   $$('#grid .card').forEach(function(c){c.hidden=!(k==='all'||c.dataset.cat===k);});
   $$('#chips .chip').forEach(function(c){if(c.dataset.k===k)c.setAttribute('aria-current','true');else c.removeAttribute('aria-current');});

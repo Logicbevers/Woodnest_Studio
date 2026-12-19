@@ -168,3 +168,11 @@ Five static pages, self-hosted fonts, WebP images, SEO tags, sitemap, FAQ draft.
 
 ## v4.5 - Legal pages
 - New /terms/ and /cookies/ pages (plain-English drafts with to-do markers for facts the founders must supply; solicitor review before launch). Privacy page renamed Privacy policy and points to the cookie page. Footer bar links all three. Cookie page reflects what the site really does (no cookies; one session-storage flag for the intro).
+
+- Terms Part B: wording written for supply, changes, payment, timing, access, cancellation (14-day right and made-to-measure exemption), delivery, faults and complaints. Only genuine business choices (deposit %, lead time, aftercare, VAT, dispute scheme) stay as to-do markers. Solicitor check still required.
+
+## v4.6 - Kitchens added
+- Home "What we make": new item 06 Kitchens with a real photo (black kitchen with island and pendants), wired to the hover preview and caption. Lede, meta description and JSON-LD mention kitchens.
+- Work page: Kitchens filter chip plus three real kitchen photos; filter list in js/site.js includes kitchens.
+- Start-a-brief: the Kitchen tile now uses a real photo instead of the drawn tile.
+- Photos 2 and 3 were taken before the jobs were finished; replace when finished shots exist. Hero video not changed.
