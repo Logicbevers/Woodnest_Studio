@@ -176,3 +176,8 @@ Five static pages, self-hosted fonts, WebP images, SEO tags, sitemap, FAQ draft.
 - Work page: Kitchens filter chip plus three real kitchen photos; filter list in js/site.js includes kitchens.
 - Start-a-brief: the Kitchen tile now uses a real photo instead of the drawn tile.
 - Photos 2 and 3 were taken before the jobs were finished; replace when finished shots exist. Hero video not changed.
+
+## v4.7 - Kitchens: new film and sharper hero photo
+- New kitchen film on the Work page (Kitchens filter): 20 s walk-through of a white gloss kitchen with brass handles and island, trimmed from the 13 Dec clip, muted, click to play, with a poster (about 1.7 MB mp4 / 1.0 MB webm).
+- Black island kitchen re-cut from the full-resolution original (3024x4032) for the Work grid, Home "What we make" and the brief tile.
+- Media sorted by date from "Picture and videos": 28 files from 19 Dec, 8 of them duplicates of the 1 Dec batch; only 2 are kitchens. The navy kitchen photo is left out (bare plaster splashback).
